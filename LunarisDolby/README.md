@@ -35,12 +35,23 @@ LunarisDolby/
 3. Reboot to apply systemless priv-app mounts.
 
 ### AOSP / ROM Source Integration
-Clone to `packages/apps/LunarisDolby` or include via local manifest:
+
+#### Option 1: Full Hardware Dolby Stack (Recommended)
+Include the repository in `.repo/local_manifests/dolby.xml` and inherit `dolby.mk` in your device makefile (e.g. `device/xiaomi/sweet2/device.mk`):
+
+```makefile
+$(call inherit-product-if-exists, hardware/dolby/dolby.mk)
+```
+*(This automatically includes `LunarisDolby`, the DMS HAL 2.0 daemon, Codec2 decoders, and DSP volume synchronizer).*
+
+#### Option 2: Standalone App Integration
+If your ROM already includes the vendor Dolby DMS HAL and soundfx libraries:
+
 ```bash
 git clone https://github.com/rony1duet/hardware_dolby.git -b PixelOS-16-QPR2 hardware/dolby
 ```
 
-Add `LunarisDolby` to `PRODUCT_PACKAGES` in your device makefile:
+And add `LunarisDolby` to `PRODUCT_PACKAGES` in your device makefile:
 ```makefile
 PRODUCT_PACKAGES += \
     LunarisDolby
