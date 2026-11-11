@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  .repo/local_manifests/dolby.xml
+  PixelOS local manifest - clones hardware_dolby into hardware/dolby
+
+  Usage:
+    1. Copy this file to <ROM_source>/.repo/local_manifests/dolby.xml
+    2. Run: repo sync hardware/dolby
+-->
+<manifest>
+  <remote name="rony1duet"
+          fetch="https://github.com/rony1duet/"
+          revision="PixelOS-17-base" />
+
+  <project path="hardware/dolby"
+           name="hardware_dolby"
+           remote="rony1duet"
+           revision="PixelOS-17-base" />
+</manifest>
